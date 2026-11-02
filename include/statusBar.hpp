@@ -42,6 +42,9 @@ class StatusBar : public QQuickView
 	void SetWorkspaceNameRequested(const QString& id, const QString& name);
 	void SetWorkspaceIndexRequested(const QString& id, uint64_t index);
 	void ActivateWorkspaceRequested(const QString& id);
+	void ShowLauncherRequested(QStringView mode, const QPointF pos);
+	void HideLauncherRequested();
+	void ToggleLauncherRequested(const QPointF pos);
 
 	public slots:
 	void RequestCreateWorkspace(const QString& name);
@@ -51,6 +54,10 @@ class StatusBar : public QQuickView
 	void RequestSetWorkspaceName(const QString& id, const QString& name);
 	void RequestSetWorkspaceIndex(const QString& id, uint64_t index);
 	void RequestActivateWorkspace(const QString& id);
+
+	void RequestShowLauncher(const QString mode, const qreal x, const qreal y);
+	void RequestHideLauncher();
+	void RequestToggleLauncher(const qreal x, const qreal y);
 
 	private:
 	QDateTime dateTime;

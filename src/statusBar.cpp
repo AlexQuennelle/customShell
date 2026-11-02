@@ -38,10 +38,7 @@ void StatusBar::SetActiveWindow(std::optional<WindowInfo&> win)
 			.transform([](auto& val) -> auto* { return &val; })
 			.value_or(nullptr));
 }
-auto StatusBar::GetWorkspaces() -> QListModel*
-{
-	return &this->workspaces;
-}
+auto StatusBar::GetWorkspaces() -> QListModel* { return &this->workspaces; }
 void StatusBar::SetWorkspaces(QList<Workspace*>& workspaces)
 {
 	this->workspaces.Reset(workspaces);
@@ -82,4 +79,15 @@ void StatusBar::RequestSetWorkspaceIndex(const QString& id, uint64_t index)
 void StatusBar::RequestActivateWorkspace(const QString& id)
 {
 	emit this->ActivateWorkspaceRequested(id);
+}
+void StatusBar::RequestShowLauncher(const QString mode, const qreal x,
+									const qreal y)
+{
+	qDebug() << QPointF(x, y);
+	emit this->ShowLauncherRequested(mode, {x, y});
+}
+void StatusBar::RequestHideLauncher() { emit this->HideLauncherRequested(); }
+void StatusBar::RequestToggleLauncher(const qreal x, const qreal y)
+{
+	emit this->ToggleLauncherRequested({x, y});
 };

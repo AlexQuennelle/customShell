@@ -1,5 +1,6 @@
 #pragma once
 
+#include "launcher.hpp"
 #include "shellBackend.h"
 #include "statusBar.hpp"
 
@@ -20,6 +21,10 @@ class ShellController : public QObject
 							   std::optional<WindowInfo&> window);
 	void OnWorkspacesChanged(const QString& output, QList<Workspace*>& group);
 
+	void OnRequestShowLauncher(QStringView mode);
+	void OnRequestHideLauncher();
+
 	std::optional<ShellBackend&> backend;
 	std::map<QString, std::unique_ptr<StatusBar>> statusBars;
+	Launcher launcher;
 };

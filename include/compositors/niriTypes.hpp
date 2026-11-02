@@ -178,7 +178,9 @@ enum class EmptyCastTarget : uint8_t
 };
 using CastTargetType = std::variant<EmptyCastTarget, OutputID, WindowID>;
 struct CastTarget
-{ // TODO: fix outputID and windowID objects
+{
+	// TODO: fix outputID and windowID objects
+	//       Low Priority.
 	CastTargetType data;
 };
 struct CastData
@@ -315,7 +317,8 @@ struct WindowUrgencyChangedEvent
 	bool urgent;
 };
 struct WindowLayoutsChangedEvent
-{ // TODO: niri passes as mixed array, not map
+{
+	// TODO: niri passes as mixed array, not map
 	std::vector<LayoutChange> changes;
 };
 struct KeyboardLayoutsChangedEvent
@@ -385,11 +388,6 @@ template <> struct meta<niri::LayoutChange>
 	using T = niri::LayoutChange;
 	static constexpr auto value = glz::array(&T::id, &T::data);
 };
-// template <> struct meta<niri::WindowLayoutsChangedEvent>
-// {
-// 	static constexpr auto value = object(
-// 		"changes", glz::flatten_map<&niri::WindowLayoutsChangedEvent::changes>);
-// };
 
 template <> struct meta<niri::CastTarget>
 {
@@ -498,12 +496,6 @@ template <> struct meta<niri::Event>
 				{
 					ctx.error = err.ec;
 					ctx.custom_error_message = err.custom_error_message;
-					// std::cout
-					// 	<< "Error: "
-					// 	<< err.custom_error_message
-					// 	<< " | "
-					// 	<< typeName
-					// 	<< '\n';
 				}
 				else
 				{
@@ -513,15 +505,6 @@ template <> struct meta<niri::Event>
 				}
 			}
 		}
-		// if (ctx.error != error_code::none)
-		// {
-		// 	std::cout
-		// 		<< "Error: "
-		// 		<< ctx.custom_error_message
-		// 		<< " | "
-		// 		<< obj.begin()->first
-		// 		<< '\n';
-		// }
 	};
 	static constexpr auto custom_write
 		= [](T& self) -> std::map<std::string_view, niri::EventType>

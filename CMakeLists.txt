@@ -48,8 +48,11 @@ qt_add_executable("${CMAKE_PROJECT_NAME}")
 qt_add_qml_module(${CMAKE_PROJECT_NAME}
     URI Shell
     QML_FILES
-        main.qml
+        bar.qml
+        launcher.qml
         src/WorkspaceButton.qml
+    RESOURCES
+        resources/niri-icon.svg
     SOURCES
         src/main.cpp
 
@@ -132,6 +135,9 @@ target_sources("${CMAKE_PROJECT_NAME}"
     src/main.cpp
 
     include/qUtils.h
+
+    include/launcher.hpp
+    src/launcher.cpp
 
     include/statusBar.hpp
     src/statusBar.cpp

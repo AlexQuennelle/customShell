@@ -1,7 +1,7 @@
 #pragma once
 
 #include "launcher.hpp"
-#include "shellBackend.h"
+#include "shellBackend.hpp"
 #include "statusBar.hpp"
 
 #include <qobject.h>

@@ -36,7 +36,7 @@ project(
 
 # Libraries here
 # include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/libraries.cmake")
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick WaylandClient)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Qml Quick WaylandClient DBus)
 find_package(LayerShellQt REQUIRED)
 find_package(glaze REQUIRED)
 
@@ -44,6 +44,8 @@ set(glaze_ENABLE_REFLECTION26 ON)
 
 qt_standard_project_setup()
 qt_add_executable("${CMAKE_PROJECT_NAME}")
+
+add_executable("${CMAKE_PROJECT_NAME}Message")
 
 qt_add_qml_module(${CMAKE_PROJECT_NAME}
     URI Shell
@@ -60,7 +62,7 @@ qt_add_qml_module(${CMAKE_PROJECT_NAME}
 
         include/themeManager.hpp
 
-        include/shellBackend.h
+        include/shellBackend.hpp
         src/shellBackend.cpp
 
         include/compositorBackend.h
@@ -80,6 +82,7 @@ target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
     Qt6::Qml
     Qt6::Quick
     Qt6::WaylandClient
+    Qt6::DBus
     LayerShellQt::Interface
     glaze::glaze
 )
@@ -101,13 +104,19 @@ set(CMAKE_CXX_FLAGS
 #     MY_SOURCES CONFIGURE_DEPENDS
 #      "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
 # )
-target_compile_definitions(
-  ${CMAKE_PROJECT_NAME} PUBLIC $<$<CONFIG:Release>:PRODUCTION_BUILD>
-                               NAME="${CMAKE_PROJECT_NAME}"
+add_compile_definitions(IPC_SOCKET_NAME="${CMAKE_PROJECT_NAME}.sock")
+target_compile_definitions(${CMAKE_PROJECT_NAME}
+    PUBLIC $<$<CONFIG:Release>:PRODUCTION_BUILD> NAME="${CMAKE_PROJECT_NAME}"
 )
 
 set_target_properties(
   "${CMAKE_PROJECT_NAME}"
+  PROPERTIES RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_CURRENT_SOURCE_DIR}/bin"
+             RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_SOURCE_DIR}/bin/\
+${CMAKE_PROJECT_NAME}_${CMAKE_PROJECT_VERSION}"
+)
+set_target_properties(
+  "${CMAKE_PROJECT_NAME}Message"
   PROPERTIES RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_CURRENT_SOURCE_DIR}/bin"
              RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_SOURCE_DIR}/bin/\
 ${CMAKE_PROJECT_NAME}_${CMAKE_PROJECT_VERSION}"
@@ -124,6 +133,7 @@ RESOURCES_PATH=$<IF:$<CONFIG:Release>,"./resources/","${DEBUG_RESOURCE_DIR}">
 )
 
 target_compile_features("${CMAKE_PROJECT_NAME}" PRIVATE cxx_std_26)
+target_compile_features("${CMAKE_PROJECT_NAME}Message" PRIVATE cxx_std_26)
 
 # target_include_directories(
 #     "${CMAKE_PROJECT_NAME}" PRIVATE
@@ -142,7 +152,7 @@ target_sources("${CMAKE_PROJECT_NAME}"
     include/statusBar.hpp
     src/statusBar.cpp
 
-    include/shellBackend.h
+    include/shellBackend.hpp
     src/shellBackend.cpp
 
     include/shellController.h
@@ -161,12 +171,22 @@ target_sources("${CMAKE_PROJECT_NAME}"
     include/workspace/extWorkspaceManager.h
     src/workspace/extWorkspaceManager.cpp
 )
+target_sources("${CMAKE_PROJECT_NAME}Message"
+    PRIVATE
+    src/msg/msg.cpp
+)
 
 target_include_directories(
   "${CMAKE_PROJECT_NAME}" PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include/"
 )
 target_include_directories(
   "${CMAKE_PROJECT_NAME}" PUBLIC "${PROJECT_BINARY_DIR}"
+)
+target_include_directories(
+    "${CMAKE_PROJECT_NAME}Message" PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include/"
+)
+target_include_directories(
+    "${CMAKE_PROJECT_NAME}Message" PUBLIC "${PROJECT_BINARY_DIR}"
 )
 
 add_custom_command(

@@ -38,7 +38,7 @@ FormatStyle:     file
 
 CheckOptions:
   - key: readability-identifier-length.IgnoredVariableNames
-    value: 'x|y|z|i|j|t|a|b|c'
+    value: 'x|y|z|i|j|t|a|b|c|_'
   - key: readability-identifier-length.IgnoredParameterNames
     value: 'x|y|z|i|j|a|b|c'
   - key: readability-identifier-length.MinimumLoopCounterNameLength

@@ -86,6 +86,9 @@ target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
     LayerShellQt::Interface
     glaze::glaze
 )
+target_link_libraries("${CMAKE_PROJECT_NAME}Message" PRIVATE
+    glaze::glaze
+)
 
 
 if(CONFIG_USE_UBSAN)
@@ -170,10 +173,13 @@ target_sources("${CMAKE_PROJECT_NAME}"
     src/workspace/niriWorkspaceManager.cpp
     include/workspace/extWorkspaceManager.h
     src/workspace/extWorkspaceManager.cpp
+
+    include/ipc/ipcModule.hpp
+    src/ipc/ipcModule.cpp
 )
 target_sources("${CMAKE_PROJECT_NAME}Message"
     PRIVATE
-    src/msg/msg.cpp
+    src/ipc/msgMain.cpp
 )
 
 target_include_directories(

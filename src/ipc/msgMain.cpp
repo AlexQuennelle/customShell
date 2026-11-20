@@ -1,3 +1,5 @@
+#include "ipc/messages.hpp"
+
 #include <cerrno>
 #include <cstring>
 #include <filesystem>
@@ -117,7 +119,22 @@ auto main(int argc, char* argv[]) -> int
 	}
 	if (endFound)
 	{
-		std::println("{:?}", response);
+		using namespace IPC;
+		auto successSwitch = Overload{
+			[](std::string string) -> void { std::println("{}", string); },
+		};
+		auto responseSwitch = Overload{
+			[successSwitch](ResponseSuccess success) -> void
+			{ std::visit(successSwitch, success.success); },
+			[](ResponseError error) -> void
+			{ std::println(stderr, "ERROR: {}", error.error); },
+		};
+		IPC::Response res;
+		auto err = glz::read<glzOpts{}>(res, response);
+		if (err.ec == glz::error_code::none)
+		{
+			std::visit(responseSwitch, res.data);
+		}
 	}
 
 	close(socketFD);

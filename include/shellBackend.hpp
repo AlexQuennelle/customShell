@@ -1,9 +1,9 @@
 #pragma once
 
 #include "compositorBackend.h"
+#include "ipc/ipcModule.hpp"
 
 #include <QDebug>
-#include <QLocalServer>
 #include <QObject>
 #include <QQmlEngine>
 #include <QtQmlIntegration>
@@ -32,11 +32,8 @@ class ShellBackend : public QObject
 	void WorkspacesChanged(const QString& output, QList<Workspace*>& group);
 
 	private:
-	QLocalServer IPC;
-	std::string IPCAddr;
-	std::vector<QLocalSocket*> connections;
-
 	QTimer clockTimer{this};
 	std::unique_ptr<ICompositorBackend> compositor{nullptr};
 	std::unique_ptr<IWorkspaceManager> workspaceManager{nullptr};
+	IPCModule IPC;
 };

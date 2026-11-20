@@ -4,6 +4,8 @@
 #include <meta>
 #endif
 
+#include "glazeUtils.hpp"
+
 #include <array>
 #include <cstdint>
 #include <glaze/forward.hpp>
@@ -14,17 +16,6 @@
 #include <string>
 #include <variant>
 
-template <typename... Ts> struct Overload : Ts...
-{
-	using Ts::operator()...;
-};
-template <class... Ts> Overload(Ts...) -> Overload<Ts...>;
-
-struct glzOpts : glz::opts
-{
-	bool reflect_enums = true;
-	bool skip_null_members = false;
-};
 
 namespace niri
 {

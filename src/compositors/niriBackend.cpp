@@ -73,7 +73,6 @@ void NiriBackend::ProcessMessage(const std::string_view message) // NOLINT
 	if (err.ec == glz::error_code::none)
 	{
 		auto out = glz::write<glzOpts{}>(response).value_or("ERROR");
-		qDebug().noquote() << out;
 	}
 	niri::Event event;
 	err = glz::read<glzOpts{}>(event, message);

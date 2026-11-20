@@ -83,7 +83,6 @@ void StatusBar::RequestActivateWorkspace(const QString& id)
 void StatusBar::RequestShowLauncher(const QString mode, const qreal x,
 									const qreal y)
 {
-	qDebug() << QPointF(x, y);
 	emit this->ShowLauncherRequested(mode, {x, y});
 }
 void StatusBar::RequestHideLauncher() { emit this->HideLauncherRequested(); }

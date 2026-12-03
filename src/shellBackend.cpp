@@ -19,6 +19,10 @@ ShellBackend::ShellBackend(QObject* parent) : QObject(parent)
 				  { emit this->TimeUpdated(QDateTime::currentDateTime()); });
 	this->clockTimer.start(100);
 	emit this->TimeUpdated(QDateTime::currentDateTime());
+	this->connect(
+		&this->IPC, &IPCModule::RequestLauncher,
+		[](IPC::LauncherPosition test) -> void
+		{ qDebug() << "Request Recieved:" << static_cast<int>(test); });
 	// this->compositor = std::make_unique<WaylandBackend>();
 	// this->workspaceManager = std::make_unique<WLWorkspaceManager>();
 }
@@ -52,4 +56,5 @@ void ShellBackend::SetWorkspaceIndex(const QString& id, uint64_t index)
 void ShellBackend::ActivateWorkspace(const QString& id)
 {
 	workspaceManager->ActivateWorkspace(id);
-};
+}
+auto ShellBackend::GetIPC() const -> const IPCModule& { return this->IPC; };

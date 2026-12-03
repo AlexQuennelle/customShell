@@ -33,6 +33,12 @@ ShellController::ShellController(ShellBackend& backend, QObject* parent) :
 		layerWin->setLayer(LayerShellQt::Window::LayerOverlay);
 	}
 	// this->launcher.Show(QString("Apps"));
+	this->connect(&backend.GetIPC(), &IPCModule::RequestLauncher,
+				  [this](auto pos) -> void
+				  {
+					  qDebug() << "Launcher Opened";
+					  this->launcher.Toggle();
+				  });
 
 	this->InitStatusBars();
 }

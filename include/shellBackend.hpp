@@ -25,6 +25,8 @@ class ShellBackend : public QObject
 	void SetWorkspaceIndex(const QString& id, uint64_t index);
 	void ActivateWorkspace(const QString& id);
 
+	auto GetIPC() const -> const IPCModule&;
+
 	signals:
 	void TimeUpdated(const QDateTime currentTime);
 	void ActiveWindowChanged(const QString& output,

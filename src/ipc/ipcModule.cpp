@@ -25,11 +25,19 @@ IPCModule::IPCModule(QObject* parent) : QObject(parent)
 			this->connections.emplace_back(this->IPC.nextPendingConnection());
 			qDebug() << "New IPC connection";
 			auto* sock{this->connections.back()};
-			auto readHandler = [sock]() -> void
+			auto readHandler = [sock, this]() -> void
 			{
-				auto message{sock->readAll()};
-				// TODO: Add message parsing
-				qDebug() << message;
+				// TODO: Add bounds checking
+				std::string message{sock->readAll()};
+				IPC::Request request;
+				auto err{glz::read<glzOpts{}>(request, message)};
+				if (err.ec != glz::error_code::none)
+				{
+					qDebug() << "ERROR:" << err.custom_error_message;
+					qDebug() << message;
+					return;
+				}
+				this->HandleRequest(request);
 
 				IPC::Response response{
 					IPC::ResponseSuccess("Request Handled!"),
@@ -60,4 +68,13 @@ IPCModule::~IPCModule()
 		this->IPC.close();
 		this->IPC.removeServer(this->IPCAddr.c_str());
 	}
+}
+void IPCModule::HandleRequest(IPC::Request request)
+{
+	using namespace IPC;
+	Overload requestSwitch{
+		[this](struct RequestLauncher request) -> void
+		{ emit this->RequestLauncher(request.position); },
+	};
+	std::visit(requestSwitch, request.request);
 };

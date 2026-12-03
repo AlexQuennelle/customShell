@@ -17,8 +17,15 @@ auto main(int argc, char* argv[]) -> int
 		std::exit(0);
 	}
 	// TODO: Add command parsing
-	std::string message{argv[1]};
-	message.push_back('\n');
+	std::string command{argv[1]};
+	IPC::Request request;
+	if (command == "Launcher")
+	{
+		request.request = IPC::RequestLauncher{IPC::LauncherPosition::Button};
+	}
+	std::string message{
+		glz::write<glzOpts{}>(request).value_or("ERROR") + '\n',
+	};
 
 	const int socketFD{socket(AF_UNIX, SOCK_STREAM, 0)};
 	if (socketFD == -1)
